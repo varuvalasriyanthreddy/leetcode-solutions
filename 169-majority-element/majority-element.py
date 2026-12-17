@@ -1,0 +1,17 @@
+class Solution:
+    def majorityElement(self, nums: list[int]) -> int:
+        dici={}
+        temp=nums
+        for i in nums:
+            if i not in dici:
+                dici[i]=1
+            else:
+                dici[i]+=1
+        ans=-1
+        temp=len(nums)//2
+        for i in dici:
+            val=dici[i]
+            if val>temp:
+                ans=i
+                break
+        return ans
